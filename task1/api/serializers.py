@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from rest_framework import serializers
+from .models import Task
 
 
 
@@ -32,3 +33,11 @@ class RegisterSerializer(serializers.ModelSerializer):
         # Hash password using create_user
         return User.objects.create_user(**validated_data)
 
+
+# Task Serializer 
+
+class TaskSerializer(serializers.ModelSerializer):
+    class Meta:
+        model  = Task
+        fields = ['id', 'title', 'description', 'completed', 'created_at']
+        read_only_fields = ['id', 'created_at']
