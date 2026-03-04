@@ -253,3 +253,90 @@ Get a new access token when the current one expires.
     "access": "<new_access_token>"
 }
 ```
+
+## Arithmetic Operations
+
+All arithmetic endpoints are protected and require a valid JWT access token.
+
+**Header required for all requests:**
+```
+Authorization: Bearer <access_token>
+```
+
+### Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/add/?a=10&b=5` | Addition |
+| `GET` | `/api/subtract/?a=10&b=3` | Subtraction |
+| `GET` | `/api/multiply/?a=4&b=5` | Multiplication |
+| `GET` | `/api/divide/?a=10&b=4` | Division |
+
+---
+
+### Addition
+
+**GET** `/api/add/?a=10&b=5`
+
+**Response `200 OK`:**
+```json
+{
+    "a": 10.0,
+    "b": 5.0,
+    "result": 15.0
+}
+```
+
+---
+
+### Subtraction
+
+**GET** `/api/subtract/?a=10&b=3`
+
+**Response `200 OK`:**
+```json
+{
+    "a": 10.0,
+    "b": 3.0,
+    "result": 7.0
+}
+```
+
+---
+
+### Multiplication
+
+**GET** `/api/multiply/?a=4&b=5`
+
+**Response `200 OK`:**
+```json
+{
+    "a": 4.0,
+    "b": 5.0,
+    "result": 20.0
+}
+```
+
+---
+
+### Division
+
+**GET** `/api/divide/?a=10&b=4`
+
+**Response `200 OK`:**
+```json
+{
+    "a": 10.0,
+    "b": 4.0,
+    "result": 2.5
+}
+```
+
+> Division by zero returns a `400 Bad Request` error.
+
+---
+
+## Run Tests
+```bash
+python manage.py test calculator
+```
