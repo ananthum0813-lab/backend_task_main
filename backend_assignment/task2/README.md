@@ -20,6 +20,7 @@ A lightweight REST API built with Django that lets authenticated users perform b
 ---
 
 ## Project Structure
+```
 
 task2/
 ├── arithmetic/          ← Django project config 
@@ -42,6 +43,8 @@ task2/
 ├── README.md
 ├── db.sqlite3
 └── .env
+
+```
 ---
 
 ## Getting Started
