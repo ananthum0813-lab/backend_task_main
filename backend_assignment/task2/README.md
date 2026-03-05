@@ -20,27 +20,31 @@ A lightweight REST API built with Django that lets authenticated users perform b
 ---
 
 ## Project Structure
-
 ```
-arithmetic/
-├── arithmetic/              ← Project configuration
-│   ├── __init__.py
+
+task2/
+├── arithmetic/          ← Django project config 
 │   ├── settings.py
-│   └── urls.py
-├── calculator/              ← Main application
-│   ├── __init__.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+├── calculator/          ← App folder
+│   ├── migrations/
+│   ├── models.py
 │   ├── serializers.py
 │   ├── views.py
 │   ├── urls.py
+│   ├── admin.py
+│   ├── apps.py
 │   └── tests.py
+├── venv/
 ├── manage.py
 ├── requirements.txt
-├── .env
-├── .env.example
-├── .gitignore
-└── README.md
-```
+├── README.md
+├── db.sqlite3
+└── .env
 
+```
 ---
 
 ## Getting Started
